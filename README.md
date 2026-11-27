@@ -22,13 +22,13 @@ Install [yt-dlp](https://github.com/yt-dlp/yt-dlp) and [FFmpeg](https://ffmpeg.o
 **macOS and Linux**
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/axel0806/broll-finder-SKILL/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/axel0806/agent-skills/main/install.sh | sh
 ```
 
 **Windows PowerShell**
 
 ```powershell
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/axel0806/broll-finder-SKILL/main/install.ps1)))
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/axel0806/agent-skills/main/install.ps1)))
 ```
 
 From a clone, run `sh ./install.sh` or `.\install.ps1`. The interactive installer preselects detected agents. Use the arrow keys to move, Space to toggle, and Enter to install. In a non-interactive shell it installs for all detected agents unless you specify a target. Restart your agent after installing.
@@ -78,8 +78,8 @@ Review old or inactive Codex sessions, archive them, or restore an archived sess
 Clone the repository and open it in your terminal.
 
 ```sh
-git clone https://github.com/axel0806/broll-finder-SKILL.git
-cd broll-finder-SKILL
+git clone https://github.com/axel0806/agent-skills.git
+cd agent-skills
 ```
 
 Run the command for your shell. If you use a custom `CODEX_HOME`, copy the folder into its `skills` directory.

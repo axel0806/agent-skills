@@ -19,9 +19,9 @@
 
 .EXAMPLE
   # Remote install, no clone needed (runs in its own scope, so your session settings are untouched):
-  & ([scriptblock]::Create((irm https://raw.githubusercontent.com/axel0806/broll-finder-SKILL/main/install.ps1)))
+  & ([scriptblock]::Create((irm https://raw.githubusercontent.com/axel0806/agent-skills/main/install.ps1)))
   # Remote install with options:
-  & ([scriptblock]::Create((irm https://raw.githubusercontent.com/axel0806/broll-finder-SKILL/main/install.ps1))) -Agent claude,cursor
+  & ([scriptblock]::Create((irm https://raw.githubusercontent.com/axel0806/agent-skills/main/install.ps1))) -Agent claude,cursor
 #>
 [CmdletBinding()]
 param(
@@ -40,7 +40,7 @@ $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version 2
 
 $SkillName = 'broll-finder'
-$Repo      = 'axel0806/broll-finder-SKILL'
+$Repo      = 'axel0806/agent-skills'
 $HomeDir   = $env:USERPROFILE
 if (-not $HomeDir) { $HomeDir = [Environment]::GetFolderPath('UserProfile') }
 

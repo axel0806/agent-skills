@@ -18,7 +18,7 @@
 #   -h, --help    Show this help
 #
 # Remote install (no clone needed):
-#   curl -fsSL https://raw.githubusercontent.com/axel0806/broll-finder-SKILL/main/install.sh | sh
+#   curl -fsSL https://raw.githubusercontent.com/axel0806/agent-skills/main/install.sh | sh
 #
 # POSIX sh: works in bash, dash, zsh, ash, macOS and Git Bash on Windows.
 # From Windows PowerShell, use install.ps1 instead.
@@ -26,7 +26,7 @@
 set -eu
 
 SKILL_NAME="broll-finder"
-REPO="axel0806/broll-finder-SKILL"
+REPO="axel0806/agent-skills"
 REF="main"
 REF_EXPLICIT=0
 AGENTS=""

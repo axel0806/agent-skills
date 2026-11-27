@@ -8,7 +8,7 @@
   <text x="500" y="24" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#7b849c">bash</text>
 
   <g font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="15">
-    <text x="24" y="72"><tspan fill="#5cc28a">$</tspan><tspan fill="#f4f5f8"> curl -fsSL https://raw.githubusercontent.com/axel0806/broll-finder-SKILL/main/install.sh | sh</tspan></text>
+    <text x="24" y="72"><tspan fill="#5cc28a">$</tspan><tspan fill="#f4f5f8"> curl -fsSL https://raw.githubusercontent.com/axel0806/agent-skills/main/install.sh | sh</tspan></text>
 
     <text x="24" y="106" fill="#f4f5f8" font-weight="700">Install broll-finder into which agents?</text>
     <text y="128" fill="#6f7891"><tspan x="24">up/down or j/k: move</tspan><tspan x="230">space: select</tspan><tspan x="372">a: all</tspan><tspan x="448">enter: continue</tspan><tspan x="602">q: cancel</tspan></text>
