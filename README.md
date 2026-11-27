@@ -1,108 +1,106 @@
 # Agent Skills
 
-| Skill | What it does |
-| --- | --- |
-| [B-Roll Finder](broll-finder/SKILL.md) | Finds and downloads edit-ready b-roll with yt-dlp. See the installation steps below. |
-| [Codex Session Organizer](codex-session-organizer/SKILL.md) | Lists, archives, and restores Codex sessions. |
+Two installable skills for collecting video footage and managing Codex sessions.
 
-To install Codex Session Organizer, copy the `codex-session-organizer` folder into `~/.codex/skills/` and restart Codex. [Source repository and imported commit](https://github.com/axel0806/codex-session-organizer/commit/f1203b0b253e9e09f59669878dad4273c86cbec4).
+| Skill | Use it to | Works with |
+| --- | --- | --- |
+| [B-Roll Finder](#b-roll-finder) | Find, download, and verify edit-ready footage | Codex, Claude Code, Cursor, and other skill-compatible agents |
+| [Codex Session Organizer](#codex-session-organizer) | Review, archive, and restore Codex sessions | Codex with session management available |
 
----
+## B-Roll Finder
 
-<p align="center">
-  <img src="assets/banner.svg" alt="broll-finder: ask your coding agent for b-roll, get edit-ready 1080p clips" width="100%">
-</p>
+Ask your agent to find footage of a person, event, or topic. It searches for usable clips, downloads MP4s up to 1080p with `yt-dlp` and `ffmpeg`, then checks the files with `ffprobe`.
 
-# B-Roll Finder (`broll-finder`)
+> Find b-roll of the Apollo 11 launch and download the best clips into this folder.
 
-An agent skill that finds and downloads b-roll video clips of a person, event, or topic with yt-dlp, ready to drop into your video editor. It works with Claude Code, Codex, Cursor, and other agents that support skills.
+<a name="install"></a>
 
-Ask *"find b-roll of <person> and download it into this folder"*. The agent searches, picks clips that are actually usable, downloads them as 1080p MP4, checks every file, and tells you what it skipped and why.
+### Install B-Roll Finder
 
-<p align="center">
-  <img src="assets/workflow.svg" alt="How it works: 1 search with several query angles, 2 pick usable clips and skip full streams, deepfakes and reuploads, 3 download 1080p MP4 with yt-dlp and ffmpeg, 4 verify each file with ffprobe and report" width="100%">
-</p>
+Install [yt-dlp](https://github.com/yt-dlp/yt-dlp) and [FFmpeg](https://ffmpeg.org/) and make sure `yt-dlp`, `ffmpeg`, and `ffprobe` are on your PATH. Some formats may also require [Deno](https://deno.com/).
 
-## Requirements
-- [yt-dlp](https://github.com/yt-dlp/yt-dlp)
-- [ffmpeg](https://ffmpeg.org/), including ffprobe
-- Optional: [deno](https://deno.com/), for formats that need a JavaScript runtime
+**macOS and Linux**
 
-Both installers check that `yt-dlp`, `ffmpeg` and `ffprobe` are on your PATH. They show where each one was found, or print the install command for any that are missing.
-
-## Install
-**macOS, Linux, Git Bash:**
-```bash
+```sh
 curl -fsSL https://raw.githubusercontent.com/axel0806/broll-finder-SKILL/main/install.sh | sh
 ```
 
-**Windows PowerShell:**
+**Windows PowerShell**
+
 ```powershell
 & ([scriptblock]::Create((irm https://raw.githubusercontent.com/axel0806/broll-finder-SKILL/main/install.ps1)))
 ```
 
-The installer opens a checklist of agents. The ones it detects on your machine are already ticked.
+From a clone, run `sh ./install.sh` or `.\install.ps1`. The interactive installer preselects detected agents. Use the arrow keys to move, Space to toggle, and Enter to install. In a non-interactive shell it installs for all detected agents unless you specify a target. Restart your agent after installing.
 
-| Key | Action |
-|---|---|
-| <kbd>↑</kbd> <kbd>↓</kbd> or <kbd>j</kbd> <kbd>k</kbd> | Move |
-| <kbd>Space</kbd> | Tick or untick the agent under the cursor |
-| <kbd>a</kbd> | Tick all, or untick all |
-| <kbd>Enter</kbd> | Install into the ticked agents |
-| <kbd>q</kbd> or <kbd>Esc</kbd> | Cancel without changing anything |
+<details>
+<summary>Supported agents and installer options</summary>
 
-<p align="center">
-  <img src="assets/install-demo.svg" alt="Terminal: a checklist of agents with Claude Code, Codex CLI and Cursor ticked, then the installer installs broll-finder into those three" width="80%">
-</p>
+| Agent | Target |
+| --- | --- |
+| Claude Code | `claude` |
+| Codex CLI | `codex` |
+| Gemini CLI | `gemini` |
+| GitHub Copilot CLI | `copilot` |
+| Cursor | `cursor` |
+| OpenCode | `opencode` |
+| Goose | `goose` |
+| Shared `~/.agents/skills` folder | `agents` |
+| All detected agents | `all` |
 
-Without a terminal, for example in CI, there's no checklist: it installs into every detected agent. To skip the checklist and choose agents yourself, name them in the command:
-```bash
-curl -fsSL https://raw.githubusercontent.com/axel0806/broll-finder-SKILL/main/install.sh | sh -s -- --agent claude,cursor
-```
-```powershell
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/axel0806/broll-finder-SKILL/main/install.ps1))) -Agent claude,cursor
-```
-
-From a clone, run `./install.sh` or `.\install.ps1`.
-
-> **Windows and WSL:** in PowerShell, `bash` usually starts WSL, which installs into the Linux home where Windows agents can't see it. Use `install.ps1` on Windows. `install.sh` warns when it detects WSL.
-
-### Supported agents
-An agent counts as detected when its config folder exists. Use the name in the first column with `--agent` (bash) or `-Agent` (PowerShell). Upper or lower case both work.
-
-| Name for `--agent` | Agent | Installs to |
-|---|---|---|
-| `claude` | Claude Code | `~/.claude/skills/broll-finder` |
-| `codex` | Codex CLI | `~/.codex/skills/broll-finder` |
-| `gemini` | Gemini CLI | `~/.gemini/skills/broll-finder` |
-| `copilot` | GitHub Copilot CLI | `~/.copilot/skills/broll-finder` |
-| `cursor` | Cursor | `~/.cursor/skills/broll-finder` |
-| `opencode` | OpenCode | `~/.config/opencode/skills/broll-finder` |
-| `goose` | Goose | `~/.config/goose/skills/broll-finder` |
-| `agents` | Generic cross-agent folder | `~/.agents/skills/broll-finder` |
-| `all` | Every detected agent | |
-
-On Windows, `~` means your user profile folder (`%USERPROFILE%`).
-
-### Options
-| `install.sh` | `install.ps1` | What it does |
-|---|---|---|
-| `--agent a,b` | `-Agent a,b` | Install into specific agents |
-| `--dest DIR` | `-Dest DIR` | Install into a custom parent skills directory |
-| `--project` | `-Project` | Install into `./.claude/skills` in the current project |
-| `--force` | `-Force` | Replace an existing install, for example to update |
+| Shell | PowerShell | Action |
+| --- | --- | --- |
+| `--agent claude,codex` | `-Agent claude,codex` | Choose agents |
+| `--dest DIR` | `-Dest DIR` | Choose a parent skills directory |
+| `--project` | `-Project` | Install under the current project's `.claude/skills` |
+| `--list` | `-List` | Show supported and detected agents |
+| `--dry-run` | `-DryRun` | Preview changes |
+| `--force` | `-Force` | Replace an existing install |
 | `--uninstall` | `-Uninstall` | Remove the skill |
-| `--dry-run` | `-DryRun` | Show what would happen without changing anything |
-| `--ref REF` | `-Ref REF` | Install from a branch, tag or commit |
-| `--list` | `-List` | Show the supported agents and which ones are detected |
+| `--ref REF` | `-Ref REF` | Select a branch, tag, or commit for a remote install |
 
-To update, run the installer again with `--force` (or `-Force`). To remove the skill, use `--uninstall` (or `-Uninstall`).
+[Installer preview](assets/install-demo.svg)
 
-## Usage
-Restart your agent. Then ask something like *"find b-roll of <person> and download it into this folder"*, or run `/broll-finder`.
+</details>
 
-## Note
-Only download content you have the right to use, and respect the platform's terms of service and the creators' copyright.
+Download footage you have permission to use. [Skill instructions](broll-finder/SKILL.md)
+
+## Codex Session Organizer
+
+Review old or inactive Codex sessions, archive them, or restore an archived session by name. A review request lists candidates. An archive request applies your cutoff and skips active work by default. The skill uses Codex's session controls when available.
+
+> Show me Codex sessions last updated more than two weeks ago.
+
+> Restore my archived session called “Release checklist.”
+
+### Install Codex Session Organizer
+
+Clone the repository and open it in your terminal.
+
+```sh
+git clone https://github.com/axel0806/broll-finder-SKILL.git
+cd broll-finder-SKILL
+```
+
+Run the command for your shell. If you use a custom `CODEX_HOME`, copy the folder into its `skills` directory.
+
+**macOS and Linux**
+
+```sh
+mkdir -p "$HOME/.codex/skills"
+cp -R codex-session-organizer "$HOME/.codex/skills/"
+```
+
+**Windows PowerShell**
+
+```powershell
+$skillsDir = Join-Path $HOME '.codex\skills'
+New-Item -ItemType Directory -Force -Path $skillsDir | Out-Null
+Copy-Item -LiteralPath '.\codex-session-organizer' -Destination $skillsDir -Recurse -Force
+```
+
+Restart Codex after installing. [Skill instructions](codex-session-organizer/SKILL.md) · [Original repository](https://github.com/axel0806/codex-session-organizer)
 
 ## License
-[Apache License 2.0](LICENSE)
+
+B-Roll Finder is distributed under the [Apache License 2.0](LICENSE).
