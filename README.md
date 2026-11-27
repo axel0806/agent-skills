@@ -1,3 +1,14 @@
+# Agent Skills
+
+| Skill | What it does |
+| --- | --- |
+| [B-Roll Finder](broll-finder/SKILL.md) | Finds and downloads edit-ready b-roll with yt-dlp. See the installation steps below. |
+| [Codex Session Organizer](codex-session-organizer/SKILL.md) | Lists, archives, and restores Codex sessions. |
+
+To install Codex Session Organizer, copy the `codex-session-organizer` folder into `~/.codex/skills/` and restart Codex. [Source repository and imported commit](https://github.com/axel0806/codex-session-organizer/commit/f1203b0b253e9e09f59669878dad4273c86cbec4).
+
+---
+
 <p align="center">
   <img src="assets/banner.svg" alt="broll-finder: ask your coding agent for b-roll, get edit-ready 1080p clips" width="100%">
 </p>
